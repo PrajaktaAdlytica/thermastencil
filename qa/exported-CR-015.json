@@ -1,0 +1,163 @@
+{
+  "schema_version": "1.0",
+  "record_id": "LOCAL-CR-015",
+  "module": "Test Coverage Review",
+  "data_label": "DEMO · SIMULATED DATA",
+  "simulation": true,
+  "artifact_origin": "Exported from the working fictional browser preview.",
+  "case_id": "CR-015",
+  "title": "Conditioning & duration evidence incomplete",
+  "organization": "Calder Bench Laboratory (fictional)",
+  "case_date": "2026-11-16",
+  "configuration": {
+    "family": "CB-08",
+    "prior_version": "CB08-R01",
+    "proposed_version": "CB08-R02",
+    "change_reference": "REQ-015",
+    "requirements_reference": "REQ-015",
+    "changed_fields": [
+      {
+        "field": "duration_hours",
+        "prior": "60",
+        "proposed": "72"
+      },
+      {
+        "field": "conditioning",
+        "prior": "Not documented",
+        "proposed": "CP-06 v1"
+      }
+    ],
+    "payload": {
+      "reference": "Not documented in the available source",
+      "mass_kg": null
+    },
+    "intended_payload_band_c": {
+      "minimum": null,
+      "maximum": null
+    },
+    "requested_duration_hours": 72,
+    "conditioning_reference": null,
+    "required_profiles": [],
+    "instruction_status": "Fictional preview only. Undocumented payload and temperature limits remain unknown."
+  },
+  "sources": [
+    {
+      "source_id": "RPT-061",
+      "source_kind": "fictional_historical_report",
+      "source_date": "2026-09-28",
+      "version": "v1",
+      "locator": "Pages 2 and 5",
+      "run_date": null,
+      "record_set_status": "fixed_synthetic_preview_source",
+      "summary": "Prior run lasted 60 hours; conditioning and sensor map are unavailable."
+    },
+    {
+      "source_id": "REQ-015",
+      "source_kind": "fictional_requirements_record",
+      "source_date": "2026-11-16",
+      "version": "v1",
+      "locator": "Section 2",
+      "run_date": null,
+      "record_set_status": "fixed_synthetic_preview_source",
+      "summary": "Requests 72 hours and conditioning procedure CP-06 v1."
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "F-015-A",
+      "proposed_finding": "The source helps identify the prior configuration, but the available evidence is insufficient to assess the proposed requirement.",
+      "source_references": [
+        "RPT-061",
+        "REQ-015"
+      ],
+      "matched_conditions": [],
+      "differences": [
+        "60-hour run versus 72-hour requirement."
+      ],
+      "unknowns": [
+        "Conditioning procedure",
+        "Sensor map",
+        "Payload details and acceptance limits not documented in the available source."
+      ],
+      "status": "left_open"
+    }
+  ],
+  "unresolved_conditions": [
+    {
+      "gap_id": "G-015-D",
+      "condition": "Duration · 60 vs 72 hours",
+      "reason": "The available report does not cover the requested duration.",
+      "search_scope": "Fixed synthetic CB-08 preview archive only.",
+      "source_references": [
+        "RPT-061",
+        "REQ-015"
+      ],
+      "owner": "Lena Ortiz (fictional)",
+      "next_action": "Reviewer to determine the additional evidence needed.",
+      "status": "awaiting_evidence",
+      "linked_plan_id": null
+    },
+    {
+      "gap_id": "G-015-C",
+      "condition": "Conditioning · Missing",
+      "reason": "The conditioning procedure is not documented in the available source.",
+      "search_scope": "Fixed synthetic CB-08 preview archive only.",
+      "source_references": [
+        "RPT-061",
+        "REQ-015"
+      ],
+      "owner": "Lena Ortiz (fictional)",
+      "next_action": "Request the missing source detail.",
+      "status": "awaiting_evidence",
+      "linked_plan_id": null
+    },
+    {
+      "gap_id": "G-015-S",
+      "condition": "Sensor map · Unavailable",
+      "reason": "The source record has no sensor map to inspect.",
+      "search_scope": "Fixed synthetic CB-08 preview archive only.",
+      "source_references": [
+        "RPT-061",
+        "REQ-015"
+      ],
+      "owner": "Lena Ortiz (fictional)",
+      "next_action": "Request the sensor configuration.",
+      "status": "awaiting_evidence",
+      "linked_plan_id": null
+    }
+  ],
+  "review": {
+    "assigned_reviewer": "Lena Ortiz (fictional)",
+    "reviewer_role": "Test lab analyst",
+    "authority": "Simulated local preview only; no authorized signature.",
+    "review_status": "awaiting_evidence",
+    "decisions": [
+      {
+        "finding_id": "F-015-A",
+        "decision": "request_evidence",
+        "rationale": "Assessment remains open.",
+        "timestamp": "2026-11-27T12:39:44.216Z",
+        "simulation": true
+      }
+    ]
+  },
+  "history": [
+    {
+      "event": "request_evidence",
+      "actor": "Lena Ortiz (fictional)",
+      "timestamp": "2026-11-27T12:39:44.216Z",
+      "scope": "Local preview action; unresolved conditions retained.",
+      "simulation": true
+    }
+  ],
+  "plan_handoff": null,
+  "qualification_status": "not_qualified_by_demo",
+  "approval_status": "not_an_authorized_approval",
+  "export": {
+    "format": "json",
+    "status": "local_snapshot_exported",
+    "snapshot_at": "2026-11-27T12:39:44.706Z",
+    "unresolved_conditions_retained": true,
+    "notice": "DEMO · SIMULATED DATA. Example evidence record; not a qualification approval or physical test report."
+  }
+}

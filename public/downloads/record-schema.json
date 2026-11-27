@@ -1,0 +1,588 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ThermaStencil fictional preview record",
+  "description": "Planning schema for simulated evidence review records. This is not a production API or qualification standard.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "module": {
+      "const": "Test Coverage Review"
+    },
+    "data_label": {
+      "const": "DEMO · SIMULATED DATA"
+    },
+    "simulation": {
+      "const": true
+    },
+    "artifact_origin": {
+      "type": "string",
+      "minLength": 1
+    },
+    "case_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "organization": {
+      "type": "string",
+      "minLength": 1
+    },
+    "case_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "configuration": {
+      "type": "object",
+      "properties": {
+        "family": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prior_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "proposed_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "change_reference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "requirements_reference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "changed_fields": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "field": {
+                "type": "string",
+                "minLength": 1
+              },
+              "prior": {
+                "type": "string",
+                "minLength": 1
+              },
+              "proposed": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "field",
+              "prior",
+              "proposed"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "reference": {
+              "type": "string",
+              "minLength": 1
+            },
+            "mass_kg": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            }
+          },
+          "required": [
+            "reference",
+            "mass_kg"
+          ],
+          "additionalProperties": false
+        },
+        "intended_payload_band_c": {
+          "type": "object",
+          "properties": {
+            "minimum": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "maximum": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "minimum",
+            "maximum"
+          ],
+          "additionalProperties": false
+        },
+        "requested_duration_hours": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "conditioning_reference": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "required_profiles": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "instruction_status": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "family",
+        "prior_version",
+        "proposed_version",
+        "change_reference",
+        "requirements_reference",
+        "changed_fields",
+        "payload",
+        "intended_payload_band_c",
+        "requested_duration_hours",
+        "conditioning_reference",
+        "required_profiles",
+        "instruction_status"
+      ],
+      "additionalProperties": false
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_kind": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "locator": {
+            "type": "string",
+            "minLength": 1
+          },
+          "run_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "record_set_status": {
+            "const": "fixed_synthetic_preview_source"
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reported_outcome": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "source_id",
+          "source_kind",
+          "source_date",
+          "version",
+          "locator",
+          "run_date",
+          "record_set_status",
+          "summary"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "finding_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "proposed_finding": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_references": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "matched_conditions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "differences": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "unknowns": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "suggested",
+              "context_recorded_locally",
+              "challenged",
+              "left_open"
+            ]
+          }
+        },
+        "required": [
+          "finding_id",
+          "proposed_finding",
+          "source_references",
+          "matched_conditions",
+          "differences",
+          "unknowns",
+          "status"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "unresolved_conditions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "gap_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "condition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "search_scope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_references": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "owner": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "next_action": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open_pending_testing",
+              "open_engineering_assessment",
+              "awaiting_evidence",
+              "left_open"
+            ]
+          },
+          "linked_plan_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "gap_id",
+          "condition",
+          "reason",
+          "search_scope",
+          "source_references",
+          "owner",
+          "next_action",
+          "status",
+          "linked_plan_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "review": {
+      "type": "object",
+      "properties": {
+        "assigned_reviewer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reviewer_role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "authority": {
+          "type": "string",
+          "minLength": 1
+        },
+        "review_status": {
+          "type": "string",
+          "enum": [
+            "review_required",
+            "review_incomplete",
+            "awaiting_evidence"
+          ]
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "finding_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "decision": {
+                "type": "string",
+                "enum": [
+                  "use_as_context",
+                  "challenge",
+                  "leave_open",
+                  "request_evidence"
+                ]
+              },
+              "rationale": {
+                "type": "string",
+                "minLength": 1
+              },
+              "timestamp": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "simulation": {
+                "const": true
+              }
+            },
+            "required": [
+              "finding_id",
+              "decision",
+              "rationale",
+              "timestamp",
+              "simulation"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "assigned_reviewer",
+        "reviewer_role",
+        "authority",
+        "review_status",
+        "decisions"
+      ],
+      "additionalProperties": false
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "event": {
+            "type": "string",
+            "minLength": 1
+          },
+          "actor": {
+            "type": "string",
+            "minLength": 1
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "simulation": {
+            "const": true
+          }
+        },
+        "required": [
+          "event",
+          "actor",
+          "timestamp",
+          "scope",
+          "simulation"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "plan_handoff": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "plan_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "condition_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "owner": {
+              "type": "string",
+              "minLength": 1
+            },
+            "status": {
+              "const": "draft"
+            },
+            "approval_status": {
+              "const": "pending"
+            },
+            "chamber_booking": {
+              "const": "not_booked"
+            },
+            "execution_status": {
+              "const": "not_executed"
+            }
+          },
+          "required": [
+            "plan_id",
+            "condition_ids",
+            "owner",
+            "status",
+            "approval_status",
+            "chamber_booking",
+            "execution_status"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "qualification_status": {
+      "const": "not_qualified_by_demo"
+    },
+    "approval_status": {
+      "const": "not_an_authorized_approval"
+    },
+    "export": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "type": "string",
+          "enum": [
+            "json",
+            "pdf",
+            "html"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "illustrative_snapshot",
+            "local_snapshot_exported"
+          ]
+        },
+        "snapshot_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "unresolved_conditions_retained": {
+          "const": true
+        },
+        "notice": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "format",
+        "status",
+        "snapshot_at",
+        "unresolved_conditions_retained",
+        "notice"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_id",
+    "module",
+    "data_label",
+    "simulation",
+    "artifact_origin",
+    "case_id",
+    "title",
+    "organization",
+    "case_date",
+    "configuration",
+    "sources",
+    "findings",
+    "unresolved_conditions",
+    "review",
+    "history",
+    "plan_handoff",
+    "qualification_status",
+    "approval_status",
+    "export"
+  ],
+  "additionalProperties": false
+}

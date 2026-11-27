@@ -1,0 +1,192 @@
+{
+  "schema_version": "1.0",
+  "record_id": "LOCAL-CR-014",
+  "module": "Test Coverage Review",
+  "data_label": "DEMO · SIMULATED DATA",
+  "simulation": true,
+  "artifact_origin": "Exported from the working fictional browser preview.",
+  "case_id": "CR-014",
+  "title": "Insert revision and warm-weather coverage",
+  "organization": "StrataVale Packaging (fictional)",
+  "case_date": "2026-11-14",
+  "configuration": {
+    "family": "SV-12",
+    "prior_version": "SV12-R03",
+    "proposed_version": "SV12-R04",
+    "change_reference": "CHG-014",
+    "requirements_reference": "REQ-014",
+    "changed_fields": [
+      {
+        "field": "insulation_insert",
+        "prior": "IN-A v1",
+        "proposed": "IN-B v1"
+      }
+    ],
+    "payload": {
+      "reference": "PL-04",
+      "mass_kg": 4
+    },
+    "intended_payload_band_c": {
+      "minimum": 2,
+      "maximum": 8
+    },
+    "requested_duration_hours": 72,
+    "conditioning_reference": "CP-03 v1",
+    "required_profiles": [
+      "AMB-M01 v1",
+      "AMB-W02 v1"
+    ],
+    "instruction_status": "Fictional values; not a packaging or qualification protocol."
+  },
+  "sources": [
+    {
+      "source_id": "CFG-SV12-R03",
+      "source_kind": "fictional_configuration_record",
+      "source_date": "2026-08-04",
+      "version": "v3",
+      "locator": "Sections 2–4",
+      "run_date": null,
+      "record_set_status": "fixed_synthetic_preview_source",
+      "summary": "Prior configuration SV12-R03 uses insert IN-A v1."
+    },
+    {
+      "source_id": "RPT-042",
+      "source_kind": "fictional_chamber_report",
+      "source_date": "2026-08-18",
+      "version": "v1",
+      "locator": "Pages 2, 4 and 7",
+      "run_date": "2026-08-12",
+      "record_set_status": "fixed_synthetic_preview_source",
+      "summary": "RUN-042 used SV12-R03, IN-A v1, PL-04 at 4 kg, AMB-M01 v1 and 72 hours.",
+      "reported_outcome": "Pass for the original fictional test conditions only."
+    },
+    {
+      "source_id": "CHG-014",
+      "source_kind": "fictional_change_request",
+      "source_date": "2026-11-14",
+      "version": "v1",
+      "locator": "Section 3",
+      "run_date": null,
+      "record_set_status": "fixed_synthetic_preview_source",
+      "summary": "Proposes IN-B v1 and adds AMB-W02 v1."
+    },
+    {
+      "source_id": "REQ-014",
+      "source_kind": "fictional_requirements_record",
+      "source_date": "2026-11-14",
+      "version": "v1",
+      "locator": "Section 2",
+      "run_date": null,
+      "record_set_status": "fixed_synthetic_preview_source",
+      "summary": "Requests 72 hours, 2–8 °C and both proposed profile references."
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "F-014-A",
+      "proposed_finding": "RUN-042 may provide context for PL-04 and AMB-M01 v1. It used the previous insert and does not establish performance of IN-B v1.",
+      "source_references": [
+        "RPT-042",
+        "CFG-SV12-R03",
+        "CHG-014"
+      ],
+      "matched_conditions": [
+        "Payload PL-04 and mass 4 kg",
+        "AMB-M01 v1",
+        "72-hour duration",
+        "Conditioning reference CP-03 v1"
+      ],
+      "differences": [
+        "IN-A v1 was tested; IN-B v1 is proposed.",
+        "AMB-W02 v1 has no matching run in the supplied demo archive."
+      ],
+      "unknowns": [
+        "Thermal relevance of the changed insert for the proposed configuration."
+      ],
+      "status": "context_recorded_locally"
+    }
+  ],
+  "unresolved_conditions": [
+    {
+      "gap_id": "G-014-W",
+      "condition": "AMB-W02 v1",
+      "reason": "No matching evidence in the supplied SV-12 fictional record set.",
+      "search_scope": "Fixed synthetic SV-12 preview archive only.",
+      "source_references": [
+        "CHG-014",
+        "REQ-014",
+        "RPT-042"
+      ],
+      "owner": "Owen Reed (fictional)",
+      "next_action": "Prepare a draft test scope for engineering review.",
+      "status": "open_pending_testing",
+      "linked_plan_id": "TP-014"
+    },
+    {
+      "gap_id": "G-014-I",
+      "condition": "Insert IN-A v1 → IN-B v1",
+      "reason": "An unchanged payload does not establish the thermal relevance of the insert change.",
+      "search_scope": "Fixed synthetic SV-12 preview archive only.",
+      "source_references": [
+        "CFG-SV12-R03",
+        "CHG-014",
+        "RPT-042"
+      ],
+      "owner": "Mira Shah (fictional)",
+      "next_action": "Determine what further evidence or testing is required under the applicable procedure.",
+      "status": "open_engineering_assessment",
+      "linked_plan_id": null
+    }
+  ],
+  "review": {
+    "assigned_reviewer": "Mira Shah (fictional)",
+    "reviewer_role": "Packaging validation engineering lead",
+    "authority": "Simulated local preview only; no authorized signature.",
+    "review_status": "review_incomplete",
+    "decisions": [
+      {
+        "finding_id": "F-014-A",
+        "decision": "use_as_context",
+        "rationale": "QA replay: use the prior payload and mild profile as context only. Insert IN-B and warm profile remain unresolved.",
+        "timestamp": "2026-11-27T13:28:29.468Z",
+        "simulation": true
+      }
+    ]
+  },
+  "history": [
+    {
+      "event": "use_as_context",
+      "actor": "Mira Shah (fictional)",
+      "timestamp": "2026-11-27T13:28:29.468Z",
+      "scope": "QA replay: use the prior payload and mild profile as context only. Insert IN-B and warm profile remain unresolved.",
+      "simulation": true
+    },
+    {
+      "event": "assign",
+      "actor": "Mira Shah (fictional)",
+      "timestamp": "2026-11-27T13:28:44.314Z",
+      "scope": "QA replay: assign the uncovered warm profile to a draft physical test scope.",
+      "simulation": true
+    }
+  ],
+  "plan_handoff": {
+    "plan_id": "TP-014",
+    "condition_ids": [
+      "G-014-W"
+    ],
+    "owner": "Owen Reed (fictional)",
+    "status": "draft",
+    "approval_status": "pending",
+    "chamber_booking": "not_booked",
+    "execution_status": "not_executed"
+  },
+  "qualification_status": "not_qualified_by_demo",
+  "approval_status": "not_an_authorized_approval",
+  "export": {
+    "format": "json",
+    "status": "local_snapshot_exported",
+    "snapshot_at": "2026-11-27T13:28:44.834Z",
+    "unresolved_conditions_retained": true,
+    "notice": "DEMO · SIMULATED DATA. Example evidence record; not a qualification approval or physical test report."
+  }
+}
