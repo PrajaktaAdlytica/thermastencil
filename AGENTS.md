@@ -15,3 +15,7 @@ The user selected a hybrid of Stencil Atelier and Chamber Editions, shown in doc
 ## Selected identity
 
 Use option 01 Stencil T, rebuilt as SVG paths in public/brand. Header uses the mocha horizontal lockup; footer uses the cream lockup. Favicons use the optical small-size cut. Preserve the selected identity and original source/report artwork. Research and concept boards live in docs/. Vercel serves dist/client with vercel.json SPA fallback; keep the existing Sites packaging contract intact.
+
+## Confirmed portfolio publication — 1 December 2026
+
+Only ThermaStencil is in scope. Country Czechia, address Patočkova 2386/85 / 169 00  Praha / CZECHIA, domain thermastencil.com. Publish hello@thermastencil.com as plain disabled/unlinked text. Owner confirmed portfolio funding entries for publication: RedQueen Fund, USD 775,000, announcement date 9 July 2026. Company website: https://redqueenfund.com. Numeric annual price 60000 uses CZK under the owner's country-currency instruction; funding remains USD. The shared announcement must appear above every page hero and link to /news/redqueen-fund-investment. Keep the simulated workflow and actual preview-only forms labeled honestly. Hostinger must be verified live before removing the dedicated Vercel project; preserve all email/verification DNS records.

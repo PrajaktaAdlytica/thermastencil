@@ -733,10 +733,10 @@ function CaseWorkbench({ info: c }) {
                     <strong>{h.event.replaceAll("_", " ")}</strong>
                     <span>
                       {h.actor} ·{" "}
-                      {new Intl.DateTimeFormat("en-IN", {
+                      {new Intl.DateTimeFormat("cs-CZ", {
                         dateStyle: "medium",
                         timeStyle: "short",
-                        timeZone: "Asia/Kolkata",
+                        timeZone: "Europe/Prague",
                       }).format(new Date(h.timestamp))}
                     </span>
                     {h.rationale && <p>{h.rationale}</p>}
@@ -930,9 +930,9 @@ export function BuyerAccount() {
           <span className="label">SIMULATED ACTIVITY</span>
           <h3>Readiness, not invented commitment.</h3>
           {[
-            ["18 Nov 2026", "Fictional discovery note added"],
-            ["20 Nov 2026", "Example source inventory drafted"],
-            ["27 Nov 2026", "Evaluation prerequisites remain open"],
+            ["18. 11. 2026", "Fictional discovery note added"],
+            ["20. 11. 2026", "Example source inventory drafted"],
+            ["27. 11. 2026", "Evaluation prerequisites remain open"],
           ].map(([d, t]) => (
             <div className="history-event" key={d}>
               <Clock size={19} />

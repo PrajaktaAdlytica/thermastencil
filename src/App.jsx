@@ -48,6 +48,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import { modules, solutions, faqs, marketSources } from "./data";
+import { company, priceLabel } from "./company";
 import { DataChart } from "./Charts";
 import { track } from "./analytics";
 import { Demo, DemoCase, BuyerAccount } from "./Demo";
@@ -115,6 +116,175 @@ export function Brand({ inverse = false }) {
         height="110"
       />
     </Link>
+  );
+}
+function CompanyContact({ dark = false }) {
+  return (
+    <div className={`company-contact ${dark ? "on-dark" : ""}`}>
+      <span className="label">THERMASTENCIL · CZECHIA</span>
+      <address>{company.address}</address>
+      <span className="contact-email" aria-disabled="true">
+        {company.email}
+      </span>
+    </div>
+  );
+}
+function FundingAnnouncement() {
+  return (
+    <aside className="funding-announcement" aria-label="Funding announcement">
+      <span className="funding-badge">
+        <CornersOut size={17} aria-hidden="true" /> COMPANY NEWS
+      </span>
+      <Link to={company.funding.articlePath}>
+        <strong>USD 775,000 from RedQueen Fund</strong>
+        <span>
+          <time dateTime={company.funding.date}>
+            {company.funding.dateLabel}
+          </time>{" "}
+          · Read the announcement <ArrowUpRight size={15} aria-hidden="true" />
+        </span>
+      </Link>
+    </aside>
+  );
+}
+function NewsPage({ article = false }) {
+  return (
+    <>
+      <section className="page-hero news-hero">
+        <div>
+          <Eyebrow>
+            {article ? "FUNDING ANNOUNCEMENT" : "THERMASTENCIL NEWS"}
+          </Eyebrow>
+          <h1>
+            {article ? (
+              <>
+                ThermaStencil receives
+                <br />
+                USD 775,000 from
+                <br />
+                RedQueen Fund.
+              </>
+            ) : (
+              <>
+                The next chapter
+                <br />
+                in the evidence trail.
+              </>
+            )}
+          </h1>
+          <p>
+            {article
+              ? "Supporting a focused approach to reviewing prior chamber-test evidence when cold-chain packaging changes."
+              : "Company announcements from ThermaStencil, based in Czechia."}
+          </p>
+          <div className="news-meta">
+            <time dateTime={company.funding.date}>
+              {company.funding.dateLabel}
+            </time>
+            <span>Praha, Czechia</span>
+            <span>Company announcement</span>
+          </div>
+        </div>
+        <div className="news-funding-card">
+          <CornersOut size={36} weight="light" />
+          <span className="label">REDQUEEN FUND · THERMASTENCIL</span>
+          <strong>775,000</strong>
+          <span className="funding-unit">USD investment</span>
+          <img src="/brand/mark-cream.svg" alt="" width="60" height="60" />
+        </div>
+      </section>
+      {article ? (
+        <article className="news-article narrow section-pad prose">
+          <p className="news-lede">
+            ThermaStencil announces USD 775,000 in funding from{" "}
+            <a
+              href={company.funding.investorUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              RedQueen Fund
+            </a>
+            , with an announcement date of 9 July 2026.
+          </p>
+          <p>
+            Based in Praha, Czechia, ThermaStencil focuses on a specific
+            packaging engineering question: when a packout changes, which
+            previous chamber tests may still inform the next test decision?
+          </p>
+          <h2>A clearer view of existing evidence.</h2>
+          <p>
+            A changed insert, payload or temperature profile can leave
+            validation teams with evidence that is relevant in some respects and
+            incomplete in others. ThermaStencil brings the proposed
+            configuration, historical conditions and source references into one
+            review. It keeps differences and missing evidence visible alongside
+            an AI-supported suggestion.
+          </p>
+          <h2>Four products around one review.</h2>
+          <p>
+            The product suite comprises Thermal Test Library, Test Coverage
+            Review, Chamber Test Planner and Qualification Record. Test Coverage
+            Review is the entry point for a scoped evaluation with a packaging
+            validation team or test lab.
+          </p>
+          <p>
+            The public walkthrough follows a fictional insert change. An earlier
+            chamber run matches the payload, while a warm-weather condition has
+            no matching evidence. A reviewer can inspect the source, record a
+            local decision and assign an open condition to a draft plan.
+          </p>
+          <h2>The engineer retains the decision.</h2>
+          <p>
+            AI-supported evidence review does not qualify packaging. The
+            validation engineer decides what evidence applies, what needs
+            physical testing and whether qualification can be approved. Public
+            examples use simulated records and do not represent measured
+            customer outcomes.
+          </p>
+          <h2>About RedQueen Fund</h2>
+          <p>
+            Learn about the investor at{" "}
+            <a
+              href={company.funding.investorUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              redqueenfund.com <ArrowUpRight size={14} />
+            </a>
+            .
+          </p>
+          <h2>Company information</h2>
+          <CompanyContact />
+          <div className="actions">
+            <Button to="/demo">
+              Inspect the fictional case <ArrowUpRight size={16} />
+            </Button>
+            <Button to="/pilot" secondary>
+              Discuss an evaluation
+            </Button>
+          </div>
+        </article>
+      ) : (
+        <section className="section-pad news-list">
+          <Link className="news-story-card" to={company.funding.articlePath}>
+            <div>
+              <span className="label">
+                FUNDING · {company.funding.dateLabel}
+              </span>
+              <h2>ThermaStencil receives USD 775,000 from RedQueen Fund.</h2>
+              <p>A company announcement from Praha, Czechia.</p>
+              <span className="text-link">
+                Read the full announcement <ArrowUpRight size={18} />
+              </span>
+            </div>
+            <img
+              src="/assets/source-folio.webp"
+              alt="ThermaStencil evidence folio"
+            />
+          </Link>
+        </section>
+      )}
+    </>
   );
 }
 function Header() {
@@ -341,7 +511,7 @@ function Footer() {
             <br />
             for cold-chain packaging changes.
           </p>
-          <span className="label">RESEARCH-STAGE CONCEPT</span>
+          <CompanyContact dark />
           <Link className="footer-access" to="/sign-in">
             <UserCircle size={19} /> Workspace sign in{" "}
             <ArrowUpRight size={15} />
@@ -382,6 +552,7 @@ function Footer() {
           <Link to="/feedback">Engineering feedback</Link>
           <Link to="/about">About ThermaStencil</Link>
           <Link to="/contact">Contact</Link>
+          <Link to="/news">News & press</Link>
         </nav>
       </div>
       <div className="footer-wordmark" aria-hidden="true">
@@ -524,9 +695,13 @@ function MotionSystem({ children }) {
   }, [reduced]);
   useEffect(() => {
     const title =
-      pathname === "/"
-        ? "ThermaStencil — See what prior chamber tests cover"
-        : `${pathname.includes("demo") ? "Fictional Test Coverage Review" : pathname.split("/").filter(Boolean).pop()?.replaceAll("-", " ") || "ThermaStencil"} · ThermaStencil`;
+      pathname === company.funding.articlePath
+        ? "ThermaStencil receives USD 775,000 from RedQueen Fund"
+        : pathname === "/news"
+          ? "News & press · ThermaStencil"
+          : pathname === "/"
+            ? "ThermaStencil — See what prior chamber tests cover"
+            : `${pathname.includes("demo") ? "Fictional Test Coverage Review" : pathname.split("/").filter(Boolean).pop()?.replaceAll("-", " ") || "ThermaStencil"} · ThermaStencil`;
     document.title = title;
   }, [pathname]);
   return (
@@ -687,7 +862,7 @@ function Hero() {
         <div className="stencil-card hero-source">
           <span className="label">THE PRIOR RUN</span>
           <strong>RPT-042</strong>
-          <span className="meta">18 Aug 2026</span>
+          <span className="meta">18. 8. 2026</span>
           <hr />
           <p>
             Payload matches
@@ -1227,7 +1402,7 @@ function ReviewPreview() {
             <div>
               <span className="label">THE SOURCE</span>
               <strong>RPT-042</strong>
-              <span>18 Aug 2026 · Previous insert</span>
+              <span>18. 8. 2026 · Previous insert</span>
             </div>
             <div>
               <span className="label">OPEN CONDITION</span>
@@ -1390,15 +1565,13 @@ function PricingCards() {
         <small>Evaluation price quoted separately.</small>
       </div>
       <div className="price-card lavender">
-        <span className="label">PROPOSED PROGRAM LICENSE</span>
+        <span className="label">PROGRAM LICENSE</span>
         <h3>Annual license</h3>
         <div className="price">
-          $60,000<span> / year</span>
+          {priceLabel}
+          <span> / year</span>
         </div>
-        <p>
-          Current pricing hypothesis per supplier or distributor validation
-          program.
-        </p>
+        <p>Annual license per supplier or distributor validation program.</p>
         <ul>
           <li>
             <Check size={17} /> Program scope agreed in discovery
@@ -1416,7 +1589,7 @@ function PricingCards() {
         <Button to="/pilot" secondary>
           Discuss program scope <ArrowUpRight size={17} />
         </Button>
-        <small>Proposed pricing. Other modules scoped separately.</small>
+        <small>Prices in CZK. Other modules scoped separately.</small>
       </div>
     </div>
   );
@@ -1698,7 +1871,7 @@ function ExampleRecord() {
         {[
           ["Configuration", "Rev 03 → Rev 04"],
           ["Source", "RPT-042 · v1"],
-          ["Source date", "18 Aug 2026"],
+          ["Source date", "18. 8. 2026"],
           ["Finding", "Payload matches · Insert differs"],
           ["Warm profile", "Open · no matching evidence"],
           ["Qualification", "Not qualified by this demo"],
@@ -2214,7 +2387,7 @@ function Pilot() {
               ["Scope", "One completed packout family"],
               ["Pilot price", "Separately quoted"],
               ["Data access", "Subject to authorization"],
-              ["Annual license", "$60,000 hypothesis / program"],
+              ["Annual license", `${priceLabel} / program / year`],
               ["Reviewer", "Named before the replay"],
             ].map(([k, v]) => (
               <div key={k}>
@@ -2295,6 +2468,7 @@ function GeneralPage({ type }) {
           )}
         </section>
         <section className="narrow section-pad">
+          {isContact && <CompanyContact />}
           <RequestForm kind={type} />
         </section>
       </>
@@ -2313,9 +2487,9 @@ function GeneralPage({ type }) {
               to examine.
             </h1>
             <p>
-              ThermaStencil is a research-stage product concept for packaging
-              validation teams. Our focus is one change, the evidence behind it
-              and an accountable engineering decision.
+              ThermaStencil is based in Czechia and develops evidence review for
+              packaging validation teams. Our focus is one change, the evidence
+              behind it and an accountable engineering decision.
             </p>
             <Button to="/pilot">
               Discuss the workflow <ArrowUpRight size={17} />
@@ -2356,11 +2530,13 @@ function GeneralPage({ type }) {
         <section className="section-pad scope-banner">
           <h2>Evaluation first.</h2>
           <p>
-            Commercial fit, accuracy, integrations, pricing and buyer
-            commitments remain hypotheses. We begin with an authorized
-            comparison against the buyer's existing workflow. ThermaStencil is a
-            working brand; domain and trademark clearance remain pending.
+            We begin with an authorized comparison against the buyer's existing
+            workflow. Public records are simulated; qualification decisions stay
+            with the validation engineer.
           </p>
+        </section>
+        <section className="section-pad">
+          <CompanyContact />
         </section>
         <PilotCTA />
       </>
@@ -2638,7 +2814,7 @@ function LegalPage({ type }) {
       <section className="page-hero centered-hero">
         <Eyebrow>{type.toUpperCase()} · CONCEPT PREVIEW</Eyebrow>
         <h1>{copy.title}</h1>
-        <p>Updated 27 November 2026</p>
+        <p>Updated 1. 12. 2026</p>
       </section>
       <section className="narrow section-pad prose">
         {copy.sections.map(([h, p]) => (
@@ -2758,7 +2934,13 @@ function Site() {
       <Header />
       <StencilDetails />
       <main id="main">
+        <FundingAnnouncement />
         <Routes>
+          <Route path="/news" element={<NewsPage />} />
+          <Route
+            path="/news/redqueen-fund-investment"
+            element={<NewsPage article />}
+          />
           <Route path="/" element={<Home />} />
           <Route path="/platform" element={<Platform />} />
           <Route path="/products/:slug" element={<ProductPage />} />

@@ -211,7 +211,7 @@ export const faqs = [
   ],
   [
     "How is the evaluation priced?",
-    "The paid replay is quoted separately. The annual license hypothesis is $60,000 per supplier or distributor validation program, with scope and terms to agree.",
+    "The paid replay is quoted separately. The annual license is 60 000 CZK per supplier or distributor validation program, with scope and terms to agree.",
   ],
   [
     "How will we judge the result?",
