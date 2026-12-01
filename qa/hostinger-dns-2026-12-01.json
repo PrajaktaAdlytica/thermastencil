@@ -1,0 +1,118 @@
+{
+  "domain": "thermastencil.com",
+  "before": [
+    {
+      "name": "www",
+      "records": [
+        {
+          "content": "thermastencil.com.",
+          "is_disabled": false
+        }
+      ],
+      "ttl": 300,
+      "type": "CNAME"
+    },
+    {
+      "name": "_dmarc",
+      "records": [
+        {
+          "content": "\"v=DMARC1; p=reject\"",
+          "is_disabled": false
+        }
+      ],
+      "ttl": 3600,
+      "type": "TXT"
+    },
+    {
+      "name": "@",
+      "records": [
+        {
+          "content": "\"v=spf1 -all\"",
+          "is_disabled": false
+        }
+      ],
+      "ttl": 3600,
+      "type": "TXT"
+    },
+    {
+      "name": "@",
+      "records": [
+        {
+          "content": "0 .",
+          "is_disabled": false
+        }
+      ],
+      "ttl": 3600,
+      "type": "MX"
+    },
+    {
+      "name": "@",
+      "records": [
+        {
+          "content": "2.57.91.91",
+          "is_disabled": false
+        }
+      ],
+      "ttl": 50,
+      "type": "A"
+    }
+  ],
+  "after": [
+    {
+      "name": "www",
+      "records": [
+        {
+          "content": "www.thermastencil.com.cdn.hstgr.net.",
+          "is_disabled": false
+        }
+      ],
+      "ttl": 300,
+      "type": "CNAME"
+    },
+    {
+      "name": "_dmarc",
+      "records": [
+        {
+          "content": "\"v=DMARC1; p=reject\"",
+          "is_disabled": false
+        }
+      ],
+      "ttl": 3600,
+      "type": "TXT"
+    },
+    {
+      "name": "@",
+      "records": [
+        {
+          "content": "thermastencil.com.cdn.hstgr.net.",
+          "is_disabled": false
+        }
+      ],
+      "ttl": 300,
+      "type": "ALIAS"
+    },
+    {
+      "name": "@",
+      "records": [
+        {
+          "content": "\"v=spf1 -all\"",
+          "is_disabled": false
+        }
+      ],
+      "ttl": 3600,
+      "type": "TXT"
+    },
+    {
+      "name": "@",
+      "records": [
+        {
+          "content": "0 .",
+          "is_disabled": false
+        }
+      ],
+      "ttl": 3600,
+      "type": "MX"
+    }
+  ],
+  "emailRecordsPreserved": true
+}

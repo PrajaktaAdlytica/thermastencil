@@ -45,3 +45,7 @@ The build retains a size advisory for the app and lazy chart chunks. It complete
 - https://vercel.com/docs/frameworks/frontend/vite
 - https://vercel.com/docs/project-configuration/vercel-json
 - https://vercel.com/docs/git
+
+## Current production host — 1 December 2026
+
+ThermaStencil is now live at https://thermastencil.com on Hostinger, with Git auto-deployment from main. Use HOSTINGER-MIGRATION.md for the current target and verification evidence. The Vercel instructions above are historical handoff documentation; the Vercel project is paused and awaits owner-confirmed permanent deletion. Do not resume Vercel deployments as part of routine website updates.
